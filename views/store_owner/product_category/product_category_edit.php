@@ -5,9 +5,7 @@
 <?php include_once __DIR__ . "/../../../partials/store_owner/header.php"; ?>
 
 <?php
-$id = !empty($_GET['id']) ? $_GET['id'] : null;
-$controller = new ProductCategoryController();
-$productCategory = $controller->edit($id);
+// code
 ?>
 
 <!-- MAIN CONTENT-->
@@ -17,19 +15,7 @@ $productCategory = $controller->edit($id);
 
             <div class="row m-t-25">
 
-                <?php if ($failMsg = Session::getFlash('fail')): ?>
-                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                        <?= $failMsg ?>
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                    </div>
-                <?php endif; ?>
-
-                <?php if ($successMsg = Session::getFlash('success')): ?>
-                    <div class="alert alert-success alert-dismissible fade show" role="alert">
-                        <?= $successMsg ?>
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                    </div>
-                <?php endif; ?>
+                <!-- Flash Messages -->
 
                 <div class="row m-t-25">
                     <div class="col-md-6 mx-auto">
@@ -40,20 +26,19 @@ $productCategory = $controller->edit($id);
                                 </div>
                                 <hr>
 
-                                <form action="<?= BASE_URL . '/controllers/store_owner/ProductCategoryController.php'; ?>" method="POST">
+                                <form action="" method="POST">
 
                                     <input type="hidden" name="action" id="action" value="update_product_category">
-                                    <input type="hidden" name="id" id="id" value="<?= !empty($productCategory['id']) ? $productCategory['id'] : null ?>">
+                                    <input type="hidden" name="id" id="id" value="">
 
                                     <div class="mb-3">
                                         <label for="name" class="control-label mb-1">
                                             Category Name <span class="text-danger">*</span>
                                         </label>
-                                        <input id="name" name="name" type="text" class="form-control" placeholder="Enter the category name" value="<?= !empty($productCategory['name']) ? $productCategory['name'] : null ?>">
+                                        <input id="name" name="name" type="text" class="form-control" placeholder="Enter the category name" value="">
 
-                                        <?php if ($nameError = Session::getFlash('nameError')): ?>
-                                            <p class="text-danger"><?= $nameError ?> </p>
-                                        <?php endif; ?>
+                                        <!-- Category Name Error -->
+
                                     </div>
 
                                     <div class="mb-3">
@@ -62,13 +47,11 @@ $productCategory = $controller->edit($id);
                                         </label>
 
                                         <select name="status" id="status" class="form-control">
-                                            <option value="Active" <?= !empty($productCategory['status']) && $productCategory['status'] === 'Active' ? 'selected' : null ?>>Active</option>
-                                            <option value="Inactive" <?= !empty($productCategory['status']) && $productCategory['status'] === 'Inactive' ? 'selected' : null ?>>Inactive</option>
+                                            <option value="Active">Active</option>
+                                            <option value="Inactive">Inactive</option>
                                         </select>
 
-                                        <?php if ($statusError = Session::getFlash('statusError')): ?>
-                                            <p class="text-danger"><?= $statusError ?> </p>
-                                        <?php endif; ?>
+                                        <!-- Status Error -->
                                     </div>
 
                                     <div class="d-grid">

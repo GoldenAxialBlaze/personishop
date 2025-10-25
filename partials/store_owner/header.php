@@ -2,11 +2,7 @@
 <?php require_once __DIR__ . "/../../config/Session.php"; ?>
 
 <?php
-if (empty($_SESSION['user'])) {
-    Session::setFlash('fail', "Please log in first");
-    header("Location: " . BASE_URL . "/login.php");
-    die();
-}
+// Authenticate protection
 ?>
 
 <!DOCTYPE html>

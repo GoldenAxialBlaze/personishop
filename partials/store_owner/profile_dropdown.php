@@ -1,14 +1,14 @@
                     <?php require_once __DIR__ . "/../../config/base.php"; ?>
 
                     <?php
-                    $user = $_SESSION['user'];
+                    // Get Session User
                     ?>
 
                     <div class="account-wrap">
                         <div class="account-item clearfix js-item-menu">
                             <div class="content">
                                 <a class="js-acc-btn" href="#">
-                                    <?= !empty($user['name']) ?  htmlspecialchars($user['name']) : 'Store Owner'; ?>
+                                    User Name
                                 </a>
                             </div>
                             <div class="account-dropdown js-dropdown">
@@ -16,11 +16,11 @@
                                     <div class="content">
                                         <h5 class="name">
                                             <a href="#">
-                                                <?= !empty($user['name']) ?  htmlspecialchars($user['name']) : 'Store Owner'; ?>
+                                                User Name
                                             </a>
                                         </h5>
                                         <span class="email">
-                                            <?= !empty($user['email']) ?  htmlspecialchars($user['email']) : 'No email provided'; ?>
+                                            User Email
                                         </span>
                                     </div>
                                 </div>
@@ -31,15 +31,12 @@
                                     </div>
                                 </div>
                                 <div class="account-dropdown__footer">
-
-                                    <form action="<?= BASE_URL . '/controllers/web/AuthController.php' ?>" method="POST" onsubmit="event.preventDefault(); this.submit();">
+                                    <form action="" method="POST">
                                         <input type="hidden" name="action" value="logout">
-                                        <a href="#"
-                                            onclick="event.preventDefault(); this.closest('form').submit();">
+                                        <a href="#">
                                             <i class="zmdi zmdi-power"></i> Logout
                                         </a>
                                     </form>
-
                                 </div>
                             </div>
                         </div>

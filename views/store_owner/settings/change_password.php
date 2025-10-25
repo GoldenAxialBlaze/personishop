@@ -11,19 +11,7 @@
 
             <div class="row m-t-25">
 
-                <?php if ($failMsg = Session::getFlash('fail')): ?>
-                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                        <?= $failMsg ?>
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                    </div>
-                <?php endif; ?>
-
-                <?php if ($successMsg = Session::getFlash('success')): ?>
-                    <div class="alert alert-success alert-dismissible fade show" role="alert">
-                        <?= $successMsg ?>
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                    </div>
-                <?php endif; ?>
+                <!-- Flash Messages -->
 
                 <div class="row m-t-25">
                     <div class="col-md-6 mx-auto">
@@ -44,9 +32,8 @@
                                         </label>
                                         <input id="old_password" name="old_password" type="text" class="form-control" placeholder="Enter the old password">
 
-                                        <?php if ($oldPasswordError = Session::getFlash('oldPasswordError')): ?>
-                                            <p class="text-danger"><?= $oldPasswordError ?> </p>
-                                        <?php endif; ?>
+                                        <!-- Old Password Error -->
+
                                     </div>
 
                                     <div class="mb-3">
@@ -55,9 +42,8 @@
                                         </label>
                                         <input id="new_password" name="new_password" type="text" class="form-control" placeholder="Enter the new password">
 
-                                        <?php if ($newPassword = Session::getFlash('newPassword')): ?>
-                                            <p class="text-danger"><?= $newPassword ?> </p>
-                                        <?php endif; ?>
+                                        <!-- New Password Error -->
+
                                     </div>
 
                                     <div class="mb-3">
@@ -66,9 +52,7 @@
                                         </label>
                                         <input id="confirm_password" name="confirm_password" type="text" class="form-control" placeholder="Re-enter the new password">
 
-                                        <?php if ($confirmPasswordError = Session::getFlash('confirmPasswordError')): ?>
-                                            <p class="text-danger"><?= $confirmPasswordError ?> </p>
-                                        <?php endif; ?>
+                                        <!-- Confirm New Password Error -->
                                     </div>
 
                                     <div class="d-grid">

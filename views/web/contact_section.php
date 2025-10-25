@@ -20,32 +20,30 @@
                     </div>
 
 
-                    <form action="<?= BASE_URL . '/controllers/web/ContactUsController.php' ?>" method="POST" class="php-email-form contact-form">
+                    <form action="" method="POST" class="php-email-form contact-form">
                         <!-- Action Type -->
                         <input type="hidden" name="action" value="submit_contact">
 
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-field">
-                                    <input type="text" name="name" class="form-input" id="userName" placeholder="Your Name"
+                                    <input type="text" name="name" class="form-input" id="name" placeholder="Your Name"
                                         required />
-                                    <label for="userName" class="field-label">Name <span class="text-danger">*</span></label>
+                                    <label for="name" class="field-label">Name <span class="text-danger">*</span></label>
 
-                                    <?php if ($nameError = Session::getFlash('nameError')): ?>
-                                        <p class="text-danger  mt-1"><?= $nameError ?> </p>
-                                    <?php endif; ?>
+                                    <!-- Name Error Message -->
+
                                 </div>
                             </div>
 
                             <div class="col-md-6">
                                 <div class="form-field">
-                                    <input type="email" class="form-input" name="email" id="userEmail" placeholder="Your Email"
+                                    <input type="email" class="form-input" name="email" id="email" placeholder="Your Email"
                                         required />
-                                    <label for="userEmail" class="field-label">Email <span class="text-danger">*</span></label>
+                                    <label for="email" class="field-label">Email <span class="text-danger">*</span></label>
 
-                                    <?php if ($emailError = Session::getFlash('emailError')): ?>
-                                        <p class="text-danger  mt-1"><?= $emailError ?> </p>
-                                    <?php endif; ?>
+                                    <!-- Email Error Message -->
+
                                 </div>
                             </div>
                         </div>
@@ -53,52 +51,44 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-field">
-                                    <input type="tel" class="form-input" name="phone" id="userPhone" placeholder="Your Phone" />
-                                    <label for="userPhone" class="field-label">Phone <span class="text-danger">*</span></label>
+                                    <input type="tel" class="form-input" name="phone" id="phone" placeholder="Your Phone" />
+                                    <label for="phone" class="field-label">Phone <span class="text-danger">*</span></label>
 
-                                    <?php if ($phoneError = Session::getFlash('phoneError')): ?>
-                                        <p class="text-danger  mt-1"><?= $phoneError ?> </p>
-                                    <?php endif; ?>
+                                    <!-- Phone Error Message -->
+
                                 </div>
                             </div>
 
                             <div class="col-md-6">
                                 <div class="form-field">
-                                    <input type="text" class="form-input" name="subject" id="messageSubject" placeholder="Subject"
+                                    <input type="text" class="form-input" name="subject" id="subject" placeholder="Subject"
                                         required />
-                                    <label for="messageSubject" class="field-label">Subject <span class="text-danger">*</span></label>
+                                    <label for="subject" class="field-label">Subject <span class="text-danger">*</span></label>
 
-                                    <?php if ($subjectError = Session::getFlash('subjectError')): ?>
-                                        <p class="text-danger  mt-1"><?= $subjectError ?> </p>
-                                    <?php endif; ?>
+                                    <!-- Subject Error Message -->
+
                                 </div>
                             </div>
                         </div>
 
                         <div class="form-field message-field">
-                            <textarea class="form-input message-input" name="message" id="userMessage" rows="5"
+                            <textarea class="form-input message-input" name="message" id="message" rows="5"
                                 placeholder="Tell us how we can help" required=""></textarea>
-                            <label for="userMessage" class="field-label">Message <span class="text-danger">*</span></label>
+                            <label for="message" class="field-label">Message <span class="text-danger">*</span></label>
 
-                            <?php if ($messageError = Session::getFlash('messageError')): ?>
-                                <p class="text-danger  mt-1"><?= $messageError ?> </p>
-                            <?php endif; ?>
+                            <!-- Message Error -->
+
                         </div>
 
                         <div class="my-3">
-                            <?php if ($failMsg = Session::getFlash('fail')): ?>
-                                <div class="alert alert-danger alert-dismissible fade show mb-4" role="alert">
-                                    <?= $failMsg ?>
-                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                                </div>
-                            <?php endif; ?>
+                            <!-- Flash Messages Start -->
 
-                            <?php if ($successMsg = Session::getFlash('success')): ?>
-                                <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">
-                                    <?= $successMsg ?>
-                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                                </div>
-                            <?php endif; ?>
+                            <!-- <div class="alert alert-danger alert-dismissible fade show mb-4" role="alert">
+                                Fake Message
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div> -->
+
+                            <!-- Flash Messages End -->
                         </div>
 
                         <button type="submit" class="send-button">
@@ -113,7 +103,7 @@
                 <div class="contact-sidebar">
                     <div class="contact-header">
                         <h3>Get in Touch</h3>
-                        <p>Reach out to us anytime — we’re here to support your store’s growth and success.</p>
+                        <p>Reach out to us anytime — we're here to support your store's growth and success.</p>
                     </div>
 
                     <div class="contact-methods">

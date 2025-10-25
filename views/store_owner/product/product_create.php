@@ -6,8 +6,7 @@
 <?php include_once __DIR__ . "/../../../partials/store_owner/header.php"; ?>
 
 <?php
-$controller = new ProductCategoryController();
-$productCategories = $controller->index();
+// Code
 ?>
 
 <!-- MAIN CONTENT-->
@@ -17,20 +16,7 @@ $productCategories = $controller->index();
 
             <div class="row m-t-25">
 
-                <?php if ($failMsg = Session::getFlash('fail')): ?>
-                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                        <?= $failMsg ?>
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                    </div>
-                <?php endif; ?>
-
-                <?php if ($successMsg = Session::getFlash('success')): ?>
-                    <div class="alert alert-success alert-dismissible fade show" role="alert">
-                        <?= $successMsg ?>
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                    </div>
-                <?php endif; ?>
-
+                <!-- Flash Messages -->
 
                 <div class="row m-t-25">
                     <div class="col-md-6 mx-auto">
@@ -41,7 +27,7 @@ $productCategories = $controller->index();
                                 </div>
                                 <hr>
 
-                                <form action="<?= BASE_URL . '/controllers/store_owner/ProductController.php'; ?>" method="POST">
+                                <form action="" method="POST">
 
                                     <!-- Action -->
                                     <input type="hidden" name="action" id="action" value="create_product">
@@ -53,9 +39,8 @@ $productCategories = $controller->index();
                                         </label>
                                         <input id="name" name="name" type="text" class="form-control" placeholder="Enter the product name">
 
-                                        <?php if ($nameError = Session::getFlash('nameError')): ?>
-                                            <p class="text-danger"><?= $nameError ?> </p>
-                                        <?php endif; ?>
+                                        <!-- Name Error Message -->
+
                                     </div>
 
                                     <!-- Product Category -->
@@ -66,16 +51,10 @@ $productCategories = $controller->index();
 
                                         <select name="product_category_id" id="product_category_id" class="form-control">
                                             <option value="">---Select Product Category---</option>
-                                            <?php if (!empty($productCategories)): ?>
-                                                <?php foreach ($productCategories as $productCategory): ?>
-                                                    <option value="<?= !empty($productCategory['id']) ?  $productCategory['id'] : null ?>"><?= !empty($productCategory['name']) ? $productCategory['name'] : '----' ?></option>
-                                                <?php endforeach; ?>
-                                            <?php endif; ?>
                                         </select>
 
-                                        <?php if ($productCategoryIdError = Session::getFlash('product$productCategoryIdError')): ?>
-                                            <p class="text-danger"><?= $productCategoryIdError ?> </p>
-                                        <?php endif; ?>
+                                        <!-- Product Category Error Message -->
+
                                     </div>
 
                                     <!-- Product SKU -->
@@ -85,9 +64,8 @@ $productCategories = $controller->index();
                                         </label>
                                         <input id="sku" name="sku" type="text" class="form-control" placeholder="Enter the SKU">
 
-                                        <?php if ($skuError = Session::getFlash('skuError')): ?>
-                                            <p class="text-danger"><?= $skuError ?> </p>
-                                        <?php endif; ?>
+                                        <!-- SKU Error Message -->
+
                                     </div>
 
                                     <!-- Product Description -->
@@ -97,9 +75,8 @@ $productCategories = $controller->index();
                                         </label>
                                         <textarea name="description" id="description" class="form-control" placeholder="Enter the description"></textarea>
 
-                                        <?php if ($descriptionError = Session::getFlash('descriptionError')): ?>
-                                            <p class="text-danger"><?= $descriptionError ?> </p>
-                                        <?php endif; ?>
+                                        <!-- Description Error Message -->
+
                                     </div>
 
                                     <!-- Brand -->
@@ -109,9 +86,9 @@ $productCategories = $controller->index();
                                         </label>
                                         <input id="brand" name="brand" type="text" class="form-control" placeholder="Enter the brand">
 
-                                        <?php if ($brandError = Session::getFlash('brandError')): ?>
-                                            <p class="text-danger"><?= $brandError ?> </p>
-                                        <?php endif; ?>
+
+                                        <!-- Brand Error Message -->
+
                                     </div>
 
                                     <!-- Purchase Price -->
@@ -121,9 +98,9 @@ $productCategories = $controller->index();
                                         </label>
                                         <input id="purchase_price" name="purchase_price" type="number" step="0.01" class="form-control" placeholder="Enter the purchase price">
 
-                                        <?php if ($purchasePriceError = Session::getFlash('purchasePriceError')): ?>
-                                            <p class="text-danger"><?= $purchasePriceError ?> </p>
-                                        <?php endif; ?>
+
+                                        <!-- Purchase Price Error Message -->
+
                                     </div>
 
                                     <!-- Stock Quantity -->
@@ -133,9 +110,8 @@ $productCategories = $controller->index();
                                         </label>
                                         <input id="stock_quantity" name="stock_quantity" type="number" class="form-control" placeholder="Enter the stock quantity">
 
-                                        <?php if ($stockQuantityError = Session::getFlash('stockQuantityError')): ?>
-                                            <p class="text-danger"><?= $stockQuantityError ?> </p>
-                                        <?php endif; ?>
+                                        <!-- Stock Quantity Error Message -->
+
                                     </div>
 
                                     <!-- Unit -->
@@ -145,9 +121,8 @@ $productCategories = $controller->index();
                                         </label>
                                         <input id="unit" name="unit" type="text" class="form-control" placeholder="Enter the unit (e.g., pcs, kg, liter)">
 
-                                        <?php if ($unitError = Session::getFlash('unitError')): ?>
-                                            <p class="text-danger"><?= $unitError ?> </p>
-                                        <?php endif; ?>
+                                        <!-- Unit Error Message -->
+
                                     </div>
 
                                     <!-- Status -->
@@ -161,9 +136,8 @@ $productCategories = $controller->index();
                                             <option value="Inactive">Inactive</option>
                                         </select>
 
-                                        <?php if ($statusError = Session::getFlash('statusError')): ?>
-                                            <p class="text-danger"><?= $statusError ?> </p>
-                                        <?php endif; ?>
+                                        <!-- Status Error Message -->
+
                                     </div>
 
                                     <div class="d-grid">

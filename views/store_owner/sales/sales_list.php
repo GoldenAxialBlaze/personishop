@@ -5,8 +5,7 @@
 <?php include_once __DIR__ . "/../../../partials/store_owner/header.php"; ?>
 
 <?php
-$controller = new SalesController();
-$sales = $controller->index();
+// code
 ?>
 
 <div class="main-content">
@@ -15,19 +14,7 @@ $sales = $controller->index();
 
             <div class="row m-t-25">
 
-                <?php if ($failMsg = Session::getFlash('fail')): ?>
-                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                        <?= $failMsg ?>
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                    </div>
-                <?php endif; ?>
-
-                <?php if ($successMsg = Session::getFlash('success')): ?>
-                    <div class="alert alert-success alert-dismissible fade show" role="alert">
-                        <?= $successMsg ?>
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                    </div>
-                <?php endif; ?>
+                <!-- Flash Messages -->
 
 
                 <div class="row m-t-25">
@@ -57,30 +44,12 @@ $sales = $controller->index();
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <?php if (!empty($sales)): ?>
-                                        <?php foreach ($sales as $sale): ?>
-                                            <tr class="tr-shadow">
-                                                <td>
-                                                    <?= !empty($sale['product_name']) ? $sale['product_name'] : '----';   ?>
-                                                </td>
-
-                                                <td>
-                                                    <?= !empty($sale['sold_price']) ? "₹" . number_format($sale['sold_price'], 2) : '----';   ?>
-                                                </td>
-
-                                                <td>
-                                                    <?= !empty($sale['quantity']) ? $sale['quantity'] : '----';   ?>
-                                                </td>
-
-                                                <td>
-                                                    <?= !empty($sale['created_at']) ? date_format(new DateTime($sale['created_at']), 'dS F, Y h:iA') : '----' ?>
-                                                </td>
-                                            </tr>
-
-                                            <tr class="spacer"></tr>
-                                        <?php endforeach; ?>
-                                    <?php endif; ?>
-
+                                    <tr class="tr-shadow">
+                                        <td>Product Name</td>
+                                        <td>Sold Price</td>
+                                        <td>Quantity</td>
+                                        <td>Created At</td>
+                                    </tr>
                                 </tbody>
                             </table>
                         </div>

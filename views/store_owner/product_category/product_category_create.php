@@ -11,20 +11,7 @@
 
             <div class="row m-t-25">
 
-                <?php if ($failMsg = Session::getFlash('fail')): ?>
-                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                        <?= $failMsg ?>
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                    </div>
-                <?php endif; ?>
-
-                <?php if ($successMsg = Session::getFlash('success')): ?>
-                    <div class="alert alert-success alert-dismissible fade show" role="alert">
-                        <?= $successMsg ?>
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                    </div>
-                <?php endif; ?>
-
+                <!-- Flash Messages -->
 
                 <div class="row m-t-25">
                     <div class="col-md-6 mx-auto">
@@ -35,7 +22,7 @@
                                 </div>
                                 <hr>
 
-                                <form action="<?= BASE_URL . '/controllers/store_owner/ProductCategoryController.php'; ?>" method="POST">
+                                <form action="" method="POST">
 
                                     <input type="hidden" name="action" id="action" value="create_product_category">
 
@@ -45,9 +32,8 @@
                                         </label>
                                         <input id="name" name="name" type="text" class="form-control" placeholder="Enter the category name">
 
-                                        <?php if ($nameError = Session::getFlash('nameError')): ?>
-                                            <p class="text-danger"><?= $nameError ?> </p>
-                                        <?php endif; ?>
+                                        <!-- Category Name Error -->
+
                                     </div>
 
                                     <div class="mb-3">
@@ -60,9 +46,8 @@
                                             <option value="Inactive">Inactive</option>
                                         </select>
 
-                                        <?php if ($statusError = Session::getFlash('statusError')): ?>
-                                            <p class="text-danger"><?= $statusError ?> </p>
-                                        <?php endif; ?>
+                                        <!-- Status Error -->
+
                                     </div>
 
                                     <div class="d-grid">

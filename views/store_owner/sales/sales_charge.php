@@ -6,9 +6,7 @@
 <?php include_once __DIR__ . "/../../../partials/store_owner/header.php"; ?>
 
 <?php
-// Fetch products for the dropdown
-$productController = new ProductController();
-$products = $productController->index();
+// code
 ?>
 
 <!-- MAIN CONTENT-->
@@ -18,19 +16,7 @@ $products = $productController->index();
 
             <div class="row m-t-25">
 
-                <?php if ($failMsg = Session::getFlash('fail')): ?>
-                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                        <?= $failMsg ?>
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                    </div>
-                <?php endif; ?>
-
-                <?php if ($successMsg = Session::getFlash('success')): ?>
-                    <div class="alert alert-success alert-dismissible fade show" role="alert">
-                        <?= $successMsg ?>
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                    </div>
-                <?php endif; ?>
+                <!-- Flash Messages -->
 
 
                 <div class="row m-t-25">
@@ -42,7 +28,7 @@ $products = $productController->index();
                                 </div>
                                 <hr>
 
-                                <form action="<?= BASE_URL . '/controllers/store_owner/SalesController.php'; ?>" method="POST">
+                                <form action="" method="POST">
 
                                     <input type="hidden" name="action" id="action" value="sales_charge">
 
@@ -52,14 +38,11 @@ $products = $productController->index();
                                         </label>
                                         <select name="product_id" id="product_id" class="form-control">
                                             <option value="">-- Select Product --</option>
-                                            <?php foreach ($products as $product): ?>
-                                                <option value="<?= !empty($product['id']) ? $product['id'] : '' ?>"><?= !empty($product['name']) ? $product['name'] : '' ?></option>
-                                            <?php endforeach; ?>
+
                                         </select>
 
-                                        <?php if ($productIdError = Session::getFlash('productIdError')): ?>
-                                            <p class="text-danger"><?= $productIdError ?> </p>
-                                        <?php endif; ?>
+                                        <!-- Product Error Message -->
+
                                     </div>
 
                                     <div class="mb-3">
@@ -68,9 +51,8 @@ $products = $productController->index();
                                         </label>
                                         <input id="sold_price" name="sold_price" type="text" class="form-control" placeholder="Enter the selling price">
 
-                                        <?php if ($sellingPriceError = Session::getFlash('sellingPriceError')): ?>
-                                            <p class="text-danger"><?= $sellingPriceError ?> </p>
-                                        <?php endif; ?>
+                                        <!-- Selling Price Error Message -->
+
                                     </div>
 
                                     <div class="mb-3">
@@ -79,9 +61,7 @@ $products = $productController->index();
                                         </label>
                                         <input id="quantity" name="quantity" type="number" class="form-control" placeholder="Enter quantity">
 
-                                        <?php if ($quantityError = Session::getFlash('quantityError')): ?>
-                                            <p class="text-danger"><?= $quantityError ?> </p>
-                                        <?php endif; ?>
+                                        <!-- Quantity Error Message -->
                                     </div>
 
                                     <div class="d-grid">

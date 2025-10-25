@@ -4,33 +4,14 @@ session_start();
 
 class Session
 {
-    public static function setFlash($key, $message)
-    {
-        $_SESSION['flash'][$key] = $message;
-    }
+    // * ================ Set Flash Message =============== *
 
-    public static function getFlash($key)
-    {
-        if (empty($_SESSION['flash'][$key])) return null;
+    // * ================ Get Flash Message =============== *
 
-        $message = $_SESSION['flash'][$key];
-        unset($_SESSION['flash'][$key]);
-        return $message;
-    }
+    // * ================ Set Session Value ================== *
 
-    public static function set($key, $value)
-    {
-        $_SESSION[$key] = $value;
-    }
+    // * ================ Get Session Value ================== *
 
-    public static function get($key)
-    {
-        return !empty($_SESSION[$key]) ? $_SESSION[$key] : null;
-    }
+    // * ================ Destroy Session ================== *
 
-    public static function destroy()
-    {
-        session_unset();
-        session_destroy();
-    }
 }

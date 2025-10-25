@@ -47,21 +47,14 @@
                         <p>Join PersoniShop today and start managing your store effortlessly.</p>
                     </div>
 
-                    <?php if ($failMsg = Session::getFlash('fail')): ?>
-                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                            <?= $failMsg ?>
-                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                        </div>
-                    <?php endif; ?>
+                    <!-- Flash Messages Start -->
+                    <!-- <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        Fake Message
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div> -->
+                    <!-- Flash Messages End -->
 
-                    <?php if ($successMsg = Session::getFlash('success')): ?>
-                        <div class="alert alert-success alert-dismissible fade show" role="alert">
-                            <?= $successMsg ?>
-                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                        </div>
-                    <?php endif; ?>
-
-                    <form action="<?= BASE_URL . '/controllers/web/AuthController.php'; ?>" method="POST" class="register-form">
+                    <form action="" method="POST" class="register-form">
                         <!-- Action Type -->
                         <input type="hidden" name="action" value="register">
 
@@ -71,9 +64,8 @@
                                     <input type="text" name="first_name" class="form-input" id="firstName" placeholder=" " required />
                                     <label for="firstName" class="field-label">First Name <span class="text-danger">*</span></label>
                                 </div>
-                                <?php if ($firstNameError = Session::getFlash('firstNameError')): ?>
-                                    <p class="text-danger"><?= $firstNameError ?> </p>
-                                <?php endif; ?>
+
+                                <!-- First Name Error Message -->
                             </div>
 
                             <div class="col-md-6">
@@ -81,9 +73,8 @@
                                     <input type="text" name="last_name" class="form-input" id="lastName" placeholder=" " required />
                                     <label for="lastName" class="field-label">Last Name <span class="text-danger">*</span></label>
                                 </div>
-                                <?php if ($lastNameError = Session::getFlash('lastNameError')): ?>
-                                    <p class="text-danger"><?= $lastNameError ?> </p>
-                                <?php endif; ?>
+
+                                <!-- Last Name Error Message -->
                             </div>
                         </div>
 
@@ -91,25 +82,22 @@
                             <input type="email" name="email" class="form-input" id="userEmail" placeholder=" " required />
                             <label for="userEmail" class="field-label">Email <span class="text-danger">*</span></label>
                         </div>
-                        <?php if ($emailError = Session::getFlash('emailError')): ?>
-                            <p class="text-danger"><?= $emailError ?> </p>
-                        <?php endif; ?>
+
+                        <!-- Email Error Message -->
 
                         <div class="form-field">
                             <input type="password" name="password" class="form-input" id="userPassword" placeholder=" " required />
                             <label for="userPassword" class="field-label">Password <span class="text-danger">*</span></label>
                         </div>
-                        <?php if ($passwordError = Session::getFlash('passwordError')): ?>
-                            <p class="text-danger"><?= $passwordError ?> </p>
-                        <?php endif; ?>
+
+                        <!-- Password Error Message -->
 
                         <div class="form-field">
                             <input type="password" name="confirm_password" class="form-input" id="confirmPassword" placeholder=" " required />
                             <label for="confirmPassword" class="field-label">Confirm Password <span class="text-danger">*</span></label>
                         </div>
-                        <?php if ($confirmPasswordError = Session::getFlash('confirmPasswordError')): ?>
-                            <p class="text-danger"><?= $confirmPasswordError ?> </p>
-                        <?php endif; ?>
+
+                        <!-- Confirm Password Error Message -->
 
                         <div class="text-center mt-4">
                             <button type="submit" class="send-button">

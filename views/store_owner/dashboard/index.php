@@ -5,8 +5,7 @@
 <?php include_once __DIR__ . "/../../../partials/store_owner/header.php"; ?>
 
 <?php
-$controller = new DashboardController();
-$dashboardData = $controller->index();
+// Get Data
 ?>
 
 <div class="main-content">
@@ -30,7 +29,7 @@ $dashboardData = $controller->index();
                                     <i class="zmdi zmdi-mall"></i>
                                 </div>
                                 <div class="text">
-                                    <h2><?= !empty($dashboardData['total_active_products']) ? $dashboardData['total_active_products'] : 0 ?></h2>
+                                    <h2>0</h2>
                                     <span>Active Products</span>
                                 </div>
                             </div>
@@ -50,7 +49,7 @@ $dashboardData = $controller->index();
                                     <i class="zmdi zmdi-shopping-cart"></i>
                                 </div>
                                 <div class="text">
-                                    <h2><?= !empty($dashboardData['total_items_sold']) ? $dashboardData['total_items_sold'] : 0 ?></h2>
+                                    <h2>0</h2>
                                     <span>Items Solid</span>
                                 </div>
                             </div>
@@ -70,7 +69,7 @@ $dashboardData = $controller->index();
                                     <i class="zmdi zmdi-shopping-cart"></i>
                                 </div>
                                 <div class="text">
-                                    <h2><?= !empty($dashboardData['total_revenue']) ? "₹" . $dashboardData['total_revenue'] : "₹0.00" ?></h2>
+                                    <h2>0</h2>
                                     <span>Revenue</span>
                                 </div>
                             </div>

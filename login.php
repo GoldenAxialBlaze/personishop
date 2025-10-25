@@ -47,21 +47,16 @@
                         <p>Login to continue managing your store efficiently.</p>
                     </div>
 
-                    <?php if ($failMsg = Session::getFlash('fail')): ?>
-                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                            <?= $failMsg ?>
-                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                        </div>
-                    <?php endif; ?>
+                    <!-- Flash Messages Start -->
 
-                    <?php if ($successMsg = Session::getFlash('success')): ?>
-                        <div class="alert alert-success alert-dismissible fade show" role="alert">
-                            <?= $successMsg ?>
-                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                        </div>
-                    <?php endif; ?>
+                    <!-- <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        Fake Message
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div> -->
 
-                    <form action="<?= BASE_URL . '/controllers/web/AuthController.php'; ?>" method="POST" class="login-form">
+                    <!-- Flash Messages End -->
+
+                    <form action="" method="POST" class="login-form">
                         <!-- Action Type -->
                         <input type="hidden" name="action" value="login">
 
@@ -69,17 +64,15 @@
                             <input type="email" name="email" class="form-input" id="userEmail" placeholder=" " required />
                             <label for="userEmail" class="field-label">Email <span class="text-danger">*</span></label>
                         </div>
-                        <?php if ($emailError = Session::getFlash('emailError')): ?>
-                            <p class="text-danger"><?= $emailError ?> </p>
-                        <?php endif; ?>
+
+                        <!-- Email Error Message -->
 
                         <div class="form-field">
                             <input type="password" name="password" class="form-input" id="userPassword" placeholder=" " required />
                             <label for="userPassword" class="field-label">Password <span class="text-danger">*</span></label>
                         </div>
-                        <?php if ($passwordError = Session::getFlash('passwordError')): ?>
-                            <p class="text-danger"><?= $passwordError ?> </p>
-                        <?php endif; ?>
+
+                        <!-- Password Error Message -->
 
                         <div class="text-center mt-4">
                             <button type="submit" class="send-button">
